@@ -1,0 +1,89 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800;900&family=DM+Mono:wght@400;500&display=swap');
+
+:root{font-family:'DM Mono',monospace;color:#f4f7f8;background:#06121b;font-synthesis:none}
+*{box-sizing:border-box}
+body{margin:0;overflow:hidden;background:#06121b}
+#app{position:relative;width:100vw;height:100dvh;min-height:420px;overflow:hidden}
+#game{position:absolute;inset:0;width:100%;height:100%;display:block}
+.screen{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;padding:clamp(22px,6vw,76px);background:linear-gradient(90deg,rgba(3,12,18,.91),rgba(3,12,18,.56) 55%,rgba(3,12,18,.08));z-index:3}
+.hidden{display:none!important}
+.brand{margin-top:auto}
+.brand>span,.eyebrow{font-size:11px;letter-spacing:3px;color:#42e4d0}
+.brand h1{font:900 clamp(65px,12vw,130px)/.76 'Barlow Condensed',sans-serif;letter-spacing:-3px;margin:18px 0 22px}
+.brand h1 em{font-style:normal;color:#39e1cd}
+.brand h1 sup{font-size:.25em;letter-spacing:2px;vertical-align:top;margin-left:10px}
+.brand p,.hint{font-size:10px;letter-spacing:3px;color:#9aabb4}
+.menu-stats{display:flex;gap:45px;margin:34px 0}
+.menu-stats div,.stat{display:flex;flex-direction:column;gap:7px}
+.menu-stats small,.stat small{font-size:9px;letter-spacing:1.5px;color:#91a3ac}
+.menu-stats b{font:700 23px 'Barlow Condensed',sans-serif}
+.menu-actions{display:flex;gap:10px;flex-wrap:wrap}
+.primary,.secondary,.iconbtn,.back{border:0;cursor:pointer;font:700 13px 'DM Mono',monospace;letter-spacing:1px;padding:17px 24px}
+.primary{background:#39e1cd;color:#04151a;min-width:190px}
+.primary span{float:right;margin-left:35px}
+.secondary{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.22);color:white}
+.hint{margin-top:auto;margin-bottom:0}
+.menu-actions button:active,.touch-controls button:active{transform:scale(.97)}
+#hud{position:absolute;inset:0;z-index:2;pointer-events:none}
+.topbar{display:flex;align-items:center;gap:clamp(10px,3vw,34px);padding:calc(env(safe-area-inset-top) + 18px) 22px 0}
+.stat b{font:700 clamp(18px,3vw,28px) 'Barlow Condensed',sans-serif}
+.stat i{font:10px 'DM Mono';font-style:normal;color:#a9bac2}
+.coins b{color:#ffe18a}
+.iconbtn{pointer-events:auto;margin-left:auto;padding:12px 17px;background:#071820bb;color:white;border:1px solid #ffffff44}
+.bottom-hud{position:absolute;bottom:calc(env(safe-area-inset-bottom) + 18px);left:0;right:0;padding:0 22px;display:flex;align-items:end;justify-content:space-between}
+.nitro{width:160px;font-size:9px;letter-spacing:2px;color:#a8c1c9}
+.nitro>div{height:7px;background:#102b35;border-radius:8px;margin-top:8px;overflow:hidden}
+.nitro i{display:block;width:100%;height:100%;background:#39e1cd;transition:width .1s}
+.touch-controls{pointer-events:auto;display:flex;align-items:end;gap:8px}
+.touch-controls button{width:clamp(48px,9vw,68px);height:clamp(48px,9vw,68px);border-radius:12px;border:1px solid #ffffff55;background:#071820bb;color:white;font:700 11px 'DM Mono';touch-action:none}
+.touch-controls .gas{background:#39e1cd;color:#04151a}
+.touch-controls .nitroBtn{height:48px;color:#ffe18a;border-color:#ffe18a}
+.back{position:absolute;top:calc(env(safe-area-inset-top) + 20px);left:22px;background:transparent;color:#d8e6e9;padding:10px 0}
+.screen h2{font:900 clamp(42px,8vw,76px)/.9 'Barlow Condensed',sans-serif;margin:12px 0 25px}
+.car-card{width:min(480px,100%);background:rgba(5,22,29,.82);border:1px solid #ffffff2b;padding:22px}
+.car-preview{height:135px;display:flex;align-items:center;justify-content:center;color:#39e1cd;font:900 60px 'Barlow Condensed';text-shadow:0 0 30px currentColor}
+.car-card h3{font:800 30px 'Barlow Condensed';margin:6px 0}
+.car-card p{color:#91a3ac;font-size:11px}
+.car-stats{display:flex;gap:30px;margin:24px 0;font-size:9px;color:#9aabb4}
+.car-stats b{display:block;color:white;font-size:17px;margin-top:5px}
+.garage-footer{display:flex;justify-content:space-between;align-items:center;border-top:1px solid #ffffff22;padding-top:18px}
+.garage-footer>b{color:#ffe18a;font-size:12px}
+.garage-footer button{min-width:130px;padding:13px}
+.car-dots{display:flex;gap:9px;margin:18px 0}
+.car-dots button{width:28px;height:5px;border:0;background:#ffffff44;padding:0}
+.car-dots button.active{background:#39e1cd}
+.garage-wallet{font-size:11px;color:#ffe18a}
+.screen#overlay{align-items:center;text-align:center;background:rgba(3,12,18,.82);gap:10px}
+.screen#overlay p{color:#a9bac2;margin:0 0 18px}
+.screen#overlay button{width:min(270px,100%)}
+.toast{position:absolute;z-index:5;left:50%;bottom:25%;transform:translate(-50%,10px);background:#39e1cd;color:#04151a;padding:10px 18px;font-size:11px;opacity:0;transition:.2s;pointer-events:none}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+@media(max-width:650px){
+.screen{padding:25px}
+.brand h1{font-size:clamp(68px,19vw,100px)}
+.menu-stats{margin:25px 0}
+.menu-actions{display:grid;grid-template-columns:1fr 1fr}
+.menu-actions .primary{grid-column:span 2}
+.hint{font-size:8px;letter-spacing:1.4px}
+.topbar{gap:12px;padding-left:12px;padding-right:12px}
+.stat small{font-size:7px}
+.stat b{font-size:19px}
+.bottom-hud{padding:0 10px;bottom:calc(env(safe-area-inset-bottom) + 10px);align-items:end}
+.nitro{width:90px}
+.touch-controls{gap:5px}
+.touch-controls button{width:46px;height:52px;font-size:9px}
+.touch-controls .nitroBtn{height:42px}
+.garage-wallet{margin-top:0}
+}
+@media(orientation:landscape) and (max-height:520px){
+.screen{padding:18px 35px}
+.brand h1{font-size:65px;margin:10px 0}
+.menu-stats{margin:12px 0}
+.hint{margin-top:14px}
+.bottom-hud{bottom:10px}
+.topbar{padding-top:10px}
+.car-card{padding:12px}
+.car-preview{height:70px}
+.car-stats{margin:10px 0}
+}
